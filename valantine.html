@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(#ffe6f0, #fff);
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h1, h2 {
+    color: #ff3366;
+  }
+
+  button {
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4d88;
+    color: white;
+    cursor: pointer;
+    margin: 15px;
+  }
+
+  button:hover {
+    background: #ff1a66;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .bunnies {
+    font-size: 80px;
+    animation: jump 1s infinite alternate;
+  }
+
+  @keyframes jump {
+    from { transform: translateY(0); }
+    to { transform: translateY(-20px); }
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    color: #ff4d88;
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-110vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<h1 id="step1">💘 Click here if you want to be my Valentine 💘</h1>
+<button onclick="showBunnies()">Click Here</button>
+
+<div id="bunnyStep" class="hidden">
+  <div class="bunnies">🐰💞🐰</div>
+  <h2>Are you sure? 🥺</h2>
+  <button onclick="nextStep()">Yes</button>
+</div>
+
+<div id="finalStep" class="hidden">
+  <h2>Really really sure? 😍</h2>
+  <button id="yesBtn" onclick="finalYes()">YES 💖</button>
+</div>
+
+<audio id="song">
+  <source src="aap-humare-jann-ban-gaye.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function showBunnies() {
+    document.querySelector("button").style.display = "none";
+    document.getElementById("bunnyStep").classList.remove("hidden");
+  }
+
+  function nextStep() {
+    document.getElementById("bunnyStep").classList.add("hidden");
+    document.getElementById("finalStep").classList.remove("hidden");
+  }
+
+  function finalYes() {
+    document.getElementById("song").play();
+    document.body.innerHTML = `
+      <h1>💖 Aap humari jaan ban gaye 💖</h1>
+      <h2>Happy Valentine’s Day 🥰</h2>
+      <div class="bunnies">🐰❤️🐰</div>
+    `;
+  }
+
+  // Make YES button playful
+  const yesBtn = document.getElementById("yesBtn");
+  yesBtn.addEventListener("mouseover", () => {
+    yesBtn.style.position = "absolute";
+    yesBtn.style.left = Math.random() * 80 + "vw";
+    yesBtn.style.top = Math.random() * 80 + "vh";
+  });
+
+  // Hearts generator
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 400);
+</script>
+
+</body>
+</html>
